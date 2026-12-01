@@ -1,0 +1,4 @@
+interface:
+  display_name: "反重力自动汉化"
+  short_description: "自动匹配、安装并验收 Antigravity 中文汉化"
+  default_prompt: "请检查当前 Antigravity 版本，匹配适配的汉化包，完成安全校验、备份、安装、重启和中文界面验收。"
