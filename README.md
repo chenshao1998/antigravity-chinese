@@ -10,7 +10,7 @@
 
 ```bash
 python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/chenyueshan9325/chenshao-antigravity-chinese-localization/tree/main
+  --url https://github.com/chenshao1998/antigravity-chinese/tree/main
 ```
 
 安装后重新打开 Codex，然后输入：
