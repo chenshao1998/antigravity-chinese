@@ -1,39 +1,22 @@
 ---
 name: chenshao-antigravity-chinese-localization
-description: Automatically match, verify, install, restore, and validate a Chinese localization for Google Antigravity on macOS. Use when Antigravity's Chinese UI disappeared after an update or when the user asks to localize it; do not apply to unrelated applications or cross-version patching.
+description: 在 macOS 给 Google Antigravity（反重力）安装、启动、验收或停用中文界面，修复更新后变英文、没有同版本汉化包、菜单漏译等问题。优先官方语言设置，其次使用本地实时翻译启动器。适用于官方桌面版，不适用于其他编辑器。
 ---
 
-# 反重力自动汉化
+# 陈少 · 反重力自动汉化 2.0
 
-把“反重力汉化”当成一个有版本门禁、可回滚、需要实际界面验收的安装任务。目标不是“文件复制成功”，而是：当前 Antigravity 版本与汉化包完全匹配，原版可恢复，补丁来源和完整性有证据，重启后代表性页面确实显示中文。
+用中文说明当前版本、打算如何启动以及最终能看到的效果。区分「只检查」「帮我汉化」「补译」「卸载」。仅咨询时不修改软件。以下命令均在本 Skill 目录执行，先设好 `runner="$PWD/scripts/localize_antigravity.sh"`。
 
-## 先梳理再执行
+## 判断与执行
 
-向用户用简短中文说明当前阶段，并按以下四段执行：
+1. 运行 `zsh "$runner" --check-only`，记录应用路径、版本和 app.asar 的 SHA-256。脚本只接受 /Applications 或 ~/Applications 下唯一的 Google 正式版。两个目录都装了应用时，核实用户实际运行路径，保留所有副本。Google 签名或系统评估失败时停止启动，不清除系统隔离属性、不重签官方应用。曾装过替换式补丁时先看 [恢复与验收](references/acceptance.md)。
+2. 从正在运行的界面核对首页、设置与模型菜单。若已满足要求，告知正确启动入口，避免重复安装。能在原版设置中选择简体中文时优先采用官方选项并验收。只看到资源文件或搜索无结果时，不宣称官方功能已开放。
+3. 用户要求汉化且没有可用的官方选项时，优先本地实时汉化。无需查 GitHub 或下载同版包。首次安装或需要更新启动器时运行 `zsh "$runner" --install`。需要 macOS 13+、Xcode 命令行工具和 Node.js 18.18+。脚本校验内置引擎后在临时目录编译，安装到 ~/Applications/Antigravity 中文版.app。启动器本机签名，不改写 Google 应用。已装的引擎一致时直接启动。
+4. 运行 `zsh "$runner" --launch`。普通版已打开时会提示退出重开。先检查未保存编辑、活动任务和正在安装的更新，有中断风险就等用户保存或任务结束。不得强退。命令成功只说明发出了打开请求。按 [验收步骤](references/acceptance.md) 查看真实界面，再跑只读检查复核版本、签名、哈希。
+5. 交付要说明今后需双击「Antigravity 中文版」，退出后打开 Google 原版即可恢复。列出已核验页面、保留英文的内容和未测范围。离线只指本地文字转换，账号、在线模型及系统安全评估可能受网络影响。不能保证新版本全部兼容。
 
-1. **识别目标**：确认 macOS 上的应用是 Google Antigravity，读取当前安装版本、应用路径、运行状态和可写性。若找不到应用或版本无法确认，停止，不猜版本。
-2. **匹配与核验**：默认只使用项目 `antigravity-cn-community/Antigravity-Chinese-Localization` 的 GitHub Release；用当前版本精确查询 `v<当前版本>`，不要直接拿“最新发布”覆盖当前版本。必须下载 `app.asar` 和发布页的 `SHA256SUMS.txt`，核对 SHA-256 与文件大小。没有匹配版本、没有校验文件、哈希不一致或来源变更时停止并说明原因。
-3. **备份与安装**：先退出 Antigravity（如果正在运行），将当前官方 `app.asar` 复制为带版本和日期的备份；再替换为已校验的补丁。不要删除原版、不要跨版本强行修改、不要要求用户提供密码。安装失败时优先恢复刚才的备份。
-4. **启动与验收**：启动应用，重新读取实际 UI。至少检查首页、设置页和模型选择菜单；应看到“新建对话/设置/通用/界面布局/模型/查看使用额度”等中文或同等语义。只检查文件哈希不算完成。历史会话标题和 Gemini、Claude、GPT 等品牌名可保持英文，应在报告中区分。
+## 更新、补译与卸载
 
-## 推荐执行方式
-
-先运行 `scripts/localize_antigravity.sh --check-only` 做只读检查；用户已明确要求安装时，再运行 `scripts/localize_antigravity.sh --install`。脚本会：
-
-- 从 `kMDItemVersion` 或应用 Info.plist 读取版本；
-- 从 GitHub Release 精确获取同版本的 `app.asar` 与 `SHA256SUMS.txt`；
-- 下载后核对 SHA-256，再执行带版本日期的官方原版备份和替换；
-- 启动 Antigravity，并输出备份路径、补丁路径、版本、哈希和下一步验收提示。
-
-脚本只负责确定性文件操作；能使用桌面 UI 自动化时，必须继续用 [references/acceptance.md](references/acceptance.md) 的验收流程读取运行中的界面。没有 UI 自动化能力时，不要声称“已验收”，而要告诉用户需要手动打开首页、设置和模型菜单确认。
-
-## 权限、停止和回滚
-
-- 用户明确要求“帮我汉化”时，可执行本地备份、下载匹配 Release、替换应用资源并重启目标应用；这不授权修改其他应用或系统设置。
-- macOS 权限不足、应用仍被占用、目标版本没有 Release、下载源跳转到非 GitHub、校验失败、版本字符串异常时停止，不绕过安全提示。
-- 官方更新很可能覆盖汉化。下次运行时重新识别版本；不得复用上次的补丁哈希。
-- 恢复时只使用明确列出的 `app.asar.backup-official-*` 文件，并先确认它属于同一应用路径；恢复后重启并检查应用能否启动。
-
-## 交付报告必须包含
-
-说明：当前版本、采用的 Release 标签和链接、校验结果、官方备份的绝对路径、安装结果、实际验收的页面和仍可能为英文的内容。安全表述只能说“来源和哈希已核对、代表性页面已验收”，不能承诺绝对无病毒。
+- 新版没有汉化包时照常尝试中文启动器。只有用户查询发布包时才用 `zsh "$runner" --check-package` 联网检查同版本元数据（Python 3）。退出码 3 表示 GitHub 返回 404，网络故障单独报告。即使有包也不静默替换 app.asar，不将其他版本的预制包用于当前应用。需要另行改包时先说明会影响 Google 签名，另行评估、确认和备份。
+- 用户要求补译或验收发现缺词时，按 [词典维护](references/acceptance.md) 处理已确认的固定界面标签。只在执行 Skill 时检查，不持续抓取或上传屏幕与对话。
+- 用户仅要求切回英文时正常退出并打开原版。明确要求移除启动器时，先退出中文模式，再执行 `zsh "$runner" --uninstall`。这个操作会将启动器移到备份目录，保留个人词典和原版。卸载启动器不等于删除 Skill。

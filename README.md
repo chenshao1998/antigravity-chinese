@@ -1,41 +1,36 @@
-# 陈少｜反重力自动汉化
+# 陈少 · 反重力自动汉化 2.0（macOS）
 
-这是一个用于 macOS Google Antigravity 的 Codex Skill。
+即使 Google Antigravity 刚更新、社区还没有同版本的汉化包，也可以用本地词典翻译界面。优先使用官方简体中文选项。当前版本没有这个选项时，可通过独立的「Antigravity 中文版」启动器打开原程序，保留 Google 签名和原有账号。
 
-它会根据本机 Antigravity 版本，精确匹配汉化 Release，下载并核对 `app.asar` 和 `SHA256SUMS.txt`，备份官方资源，完成安装、重启和代表性界面验收。
+**[下载 2.0 完整 Skill 包](https://github.com/chenshao1998/antigravity-chinese/releases/download/v2.0.0/chenshao-antigravity-chinese-localization-v2.0.0-macOS.zip)** · [查看发布说明](https://github.com/chenshao1998/antigravity-chinese/releases/tag/v2.0.0) · [回到 1.0（main）](https://github.com/chenshao1998/antigravity-chinese/tree/main)
 
-## 安装
+## 开始使用
 
-使用 Codex 内置安装器：
+需要 macOS 13 或更高版本、Google 官方稳定版 Antigravity、Node.js 18.18 或更高版本和 Xcode 命令行工具。仅在自己的 Mac 上编译启动器。下载包内含源码和词典，不含 Google 客户端或预编译应用。
 
-```bash
-python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --url https://github.com/chenshao1998/antigravity-chinese/tree/main
-```
+1. 下载上方 ZIP 并解压，保留整个 `chenshao-antigravity-chinese-localization` 文件夹。
+2. 把文件夹交给能操作本机的 AI 助手，发送下方指令。若已安装 1.0，两版使用相同技能名，请先备份旧目录，避免直接覆盖。
+3. 保存正在处理的工作。以后从访达的「个人主目录 → 应用程序」双击「Antigravity 中文版」。要切回原版，按 Command + Q 正常退出后打开 Google 原程序。
 
-安装后重新打开 Codex，然后输入：
+> 请安装这个反重力自动汉化 Skill 2.0，先检查官方语言设置。需要时安装本地中文启动器，保留原版签名，并检查首页、设置和模型菜单。
 
-```text
-请调用陈少反重力自动汉化 Skill，检查当前 Antigravity 版本并完成匹配汉化。
-```
+## 选哪个版本
 
-## 使用条件
+| 版本 | 适合的情况 | 汉化方式 |
+| --- | --- | --- |
+| [1.0](https://github.com/chenshao1998/antigravity-chinese/tree/main) | 已有精确匹配的社区汉化包 | 备份并替换应用资源，可能影响原版签名 |
+| [2.0](https://github.com/chenshao1998/antigravity-chinese/tree/v2) | 缺少对应汉化包，或希望保留官方程序 | 本地启动器监听界面变化并按词典翻译 |
 
-- macOS
-- 已安装 Google Antigravity
-- 默认应用路径为 `/Applications/Antigravity.app`
-- 当前版本存在完全匹配的汉化 Release
-- 可以访问 GitHub
+旧版已替换资源导致签名校验失败时，请先恢复官方应用，见[恢复与验收](references/acceptance.md)。2.0 不会自动修改 1.0 所在的 GitHub 默认分支。
 
-如果当前版本没有匹配的汉化包，Skill 会停止，不会跨版本强行安装。
+## 离线与兼容性
 
-## 文件说明
+本地翻译不需要在线翻译 API。登录、在线模型和部分系统检查仍可能需要联网。启动器通过本机匿名管道连接应用，翻译引擎可读取界面文字。运行前请检查源码。系统菜单、模型品牌和未覆盖的新功能可能保留英文。可通过[个人词典](references/acceptance.md#词典维护)补译。
 
-- `SKILL.md`：Skill 主规则
-- `scripts/localize_antigravity.sh`：版本识别、下载、校验、备份和安装脚本
-- `references/acceptance.md`：首页、设置页和模型菜单验收标准
-- `agents/openai.yaml`：Codex 中显示的中文名称和默认提示词
+在 Antigravity 2.41.3 上核验了首页、设置和模型菜单。翻译引擎在禁止联网的独立测试中完成了动态文字转换。未验证完整客户端断网冷启动。其他版本需重新验收。
 
-## 安全边界
+## 来源
 
-本仓库不包含任何用户聊天记录、账号信息、官方原版备份或已安装的 `app.asar`。汉化包由脚本按当前版本从指定 Release 下载，并在安装前核对 SHA-256。
+翻译引擎与启动器改编自 [Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/tree/79269b19345345a77b1c1cff1e995f2ead39cf5d)，保留了[上游 MIT 许可](assets/engine/LICENSE)。
+
+[中文使用说明](references/使用说明.md) · [Skill 工作流程](SKILL.md) · [测试和卸载](references/acceptance.md)
