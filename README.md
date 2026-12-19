@@ -1,5 +1,11 @@
 # 陈少｜反重力自动汉化
 
+**[下载最新版 2.1.1（macOS）](https://github.com/chenshao1998/antigravity-chinese/releases/download/v2.1.1/chenshao-antigravity-chinese-localization-v2.1.1-macOS.zip)** · [发布说明](https://github.com/chenshao1998/antigravity-chinese/releases/tag/v2.1.1) · [二代安装与升级指南](https://github.com/chenshao1998/antigravity-chinese/tree/v2)
+
+2.1.1 支持对话右键菜单和子菜单汉化。第二代使用独立的中文启动器，保留 Google 原程序和签名。安装第二代请使用上方下载链接。
+
+## 第一代（main 分支）
+
 这是一个用于 macOS Google Antigravity 的 Codex Skill。
 
 它会根据本机 Antigravity 版本，精确匹配汉化 Release，下载并核对 `app.asar` 和 `SHA256SUMS.txt`，备份官方资源，完成安装、重启和代表性界面验收。
