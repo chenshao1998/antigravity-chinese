@@ -6,6 +6,7 @@ const path = require('path');
 const { execFileSync, spawn } = require('child_process');
 const { EventEmitter } = require('events');
 const { setTimeout: sleep } = require('timers/promises');
+const { menuSource } = require('./conversation-menu');
 const { DOM_TRANSLATOR_INJECTION } = require('./build-injection');
 
 // Official Google stable channel identity, verified against macOS 2.37.0.
@@ -222,6 +223,24 @@ function monitorWindows(send, events, onReady, onError, onDebug = () => {}) {
     });
     if (!bridgeOk) return;
 
+    // Install the menu listener in the top-level Hub only. Keep it
+    // separate from the isolated DOM translator and never target plugin frames.
+    try {
+      const source = menuSource(origin);
+      if (session.menuOrigin !== origin) {
+        if (session.menuScript) {
+          await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: session.menuScript }, sessionId);
+          session.menuScript = session.menuOrigin = null;
+        }
+        const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source }, sessionId);
+        session.menuScript = identifier;
+        session.menuOrigin = origin;
+      }
+      const menu = await send('Runtime.evaluate', { expression: source, returnByValue: true }, sessionId);
+      if (menu?.exceptionDetails) onDebug({ step: 'menu-unavailable' });
+    } catch (_) {
+      onDebug({ step: 'menu-unavailable' });
+    }
     await installWorld(sessionId, session, origin);
     const injected = await injectExisting(sessionId, session, frameTree);
     onDebug({ step: 'inject', injected: Boolean(injected) });

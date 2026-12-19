@@ -1,4 +1,4 @@
 interface:
   display_name: "陈少 · 反重力自动汉化"
   short_description: "优先使用官方中文，缺少对应汉化包时通过本地词典实时汉化并验收"
-  default_prompt: "请用 $chenshao-antigravity-chinese-localization 检查并汉化我 Mac 上的反重力，保留原版签名，实测首页、设置和模型菜单。"
+  default_prompt: "请用 $chenshao-antigravity-chinese-localization 检查并汉化我 Mac 上的反重力，保留原版签名，实测首页、设置、模型菜单和对话右键菜单。"

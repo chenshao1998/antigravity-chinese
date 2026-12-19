@@ -39,7 +39,7 @@ chmod 755 "$CONTENTS_DIR/MacOS/ZhLauncher"
 cp "$WORK_TMP/Chinese.icns" "$RESOURCES_DIR/Chinese.icns"
 cp "$REPO_ROOT/LICENSE" "$RESOURCES_DIR/LICENSE"
 cp "$SCRIPT_DIR/helper.js" "$RESOURCES_DIR/helper.js"
-for js_file in macos-launch.js build-injection.js dictionary.js dom-translator.js glossary.js; do
+for js_file in macos-launch.js conversation-menu.js build-injection.js dictionary.js dom-translator.js glossary.js; do
   cp "$REPO_ROOT/src/$js_file" "$RESOURCES_DIR/src/$js_file"
 done
 
@@ -71,7 +71,7 @@ NODE
 
 plutil -lint "$CONTENTS_DIR/Info.plist" >/dev/null
 node --check "$RESOURCES_DIR/helper.js"
-for js_file in macos-launch.js build-injection.js dictionary.js dom-translator.js glossary.js; do
+for js_file in macos-launch.js conversation-menu.js build-injection.js dictionary.js dom-translator.js glossary.js; do
   node --check "$RESOURCES_DIR/src/$js_file"
 done
 
