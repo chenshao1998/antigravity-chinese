@@ -1,0 +1,12 @@
+2f667ef94b55589c70d814289ce24327200f3d56cbb31ef35b4dac64ba0addb1  ./LICENSE
+533679f23b7e7c81528781d41d4b644d92a0b5d6b32dfed4839b56bb1eafe8c7  ./macos-launcher/build.sh
+f83d0654cb4498cf47f5464c1e48d2fd408a357a1b6494db6e9041984313084b  ./macos-launcher/helper.js
+f493796edd6bc671d8cdb9b29a3fd07f564f48d80a8d3a9073263cee9c4e8fe2  ./macos-launcher/swift/Icon.swift
+55f6b1c991b46028d0b50e130113b8145d72b9a0e656379fad75c36ec03803a0  ./macos-launcher/swift/Launcher.swift
+22f073b1f67e212917dee930183e03122433ea6989a0183d6becd4b27d4e08cc  ./package.json
+1f2ce4aea90e15501443e699cca4ce7c2ac6f6223cae1377e982a2f88b13ae68  ./src/build-injection.js
+f5319c65e74dadeff02d6c776168c60ac263d03cd833cff1bedc7741d23734a7  ./src/conversation-menu.js
+3e7ae0836b5abf1f21abfd24e8316d256375fa021847205e6c5b5b296329c2ed  ./src/dictionary.js
+a1c1ecea6a67f30c6d20f4c9b5efcc1f7bf7ceaacc695cbeb56292c3366f1f24  ./src/dom-translator.js
+be01a29929b8cfa3a645ae4132ea8469809db660924733a8d304dd3ee91275e3  ./src/glossary.js
+7e0fd3fd9e9bcec6e5371a71f127974d2ffa0fe2b75e8694e417f1f48d98e485  ./src/macos-launch.js
